@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Najwan Noor Ghiffari — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f17;
+    --surface:#121826;
+    --surface-2:#1a2233;
+    --border:rgba(231,236,243,0.09);
+    --text:#e7ecf3;
+    --muted:#8291aa;
+    --teal:#2dd4bf;
+    --teal-dim:rgba(45,212,191,0.14);
+    --amber:#f5a623;
+    --amber-dim:rgba(245,166,35,0.14);
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'IBM Plex Sans', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+  a{color:inherit;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"::"; color:var(--muted);}
+  h1,h2,h3{font-family:var(--mono); font-weight:600; letter-spacing:-0.01em;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(11,15,23,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .nav-id{font-family:var(--mono); font-size:13px; color:var(--muted);}
+  .nav-id b{color:var(--text);}
+  .nav-links{display:flex; gap:22px; font-family:var(--mono); font-size:12px;}
+  .nav-links a{color:var(--muted); text-decoration:none; letter-spacing:0.04em;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-links a:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{padding:88px 0 64px;}
+  .terminal{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -30px rgba(0,0,0,0.7);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:10px; height:10px; border-radius:50%;}
+  .dot.r{background:#f45c5c;} .dot.y{background:#f5c451;} .dot.g{background:#3ecf7e;}
+  .term-title{font-family:var(--mono); font-size:12px; color:var(--muted); margin-left:8px;}
+  .term-body{padding:26px 24px 30px; font-family:var(--mono); font-size:14px; min-height:190px;}
+  .term-line{color:var(--muted); margin-bottom:6px;}
+  .term-line .prompt{color:var(--teal);}
+  #term-out .name-line{color:var(--text); font-size:26px; font-weight:700; margin:2px 0 4px;}
+  #term-out .role-line{color:var(--amber);}
+  .cursor{display:inline-block; width:8px; height:16px; background:var(--teal); vertical-align:-3px; animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;
+  }
+  .chip{
+    font-family:var(--mono); font-size:12px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--muted);
+    padding:7px 12px; border-radius:100px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .chip:hover{border-color:var(--teal); color:var(--teal);}
+  .chip .k{color:var(--teal);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:34px;}
+  .section-head h2{font-size:20px; color:var(--text);}
+  .section-head p{color:var(--muted); font-size:14px; margin-top:6px; max-width:56ch;}
+
+  /* ---------- TOPOLOGY (signature element) ---------- */
+  .topo{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:22px 10px;
+  }
+  .topo svg{width:100%; height:auto; display:block;}
+  .topo-label{font-family:var(--mono); font-size:10.5px; fill:var(--muted); letter-spacing:0.02em;}
+  .topo-label.active{fill:var(--teal);}
+  .topo-node{fill:var(--surface-2); stroke:var(--border); stroke-width:1;}
+  .topo-node.active{stroke:var(--teal);}
+  .topo-link{stroke:var(--border); stroke-width:1.5; fill:none;}
+  .packet{fill:var(--amber);}
+  @media (prefers-reduced-motion: no-preference){
+    .packet{ offset-rotate:0deg; animation:travel 7s linear infinite; }
+  }
+
+  /* ---------- INTERFACES (skills) ---------- */
+  .iface-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:12px;
+  }
+  .iface{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:16px 18px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px;
+  }
+  .iface-name{font-family:var(--mono); font-size:13px; color:var(--text);}
+  .iface-sub{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:3px;}
+  .status{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.05em;
+    color:var(--teal); border:1px solid var(--teal-dim); background:var(--teal-dim);
+    padding:4px 9px; border-radius:5px; white-space:nowrap;
+  }
+  .status::before{content:"● "; }
+
+  /* ---------- LOG (training + certs) ---------- */
+  .log{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .log-row{
+    display:grid; grid-template-columns:96px 1fr auto;
+    gap:16px; align-items:center;
+    padding:15px 20px;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+  }
+  .log-row:last-child{border-bottom:none;}
+  .log-tag{font-family:var(--mono); font-size:11px; color:var(--amber);}
+  .log-tag.cert{color:var(--teal);}
+  .log-desc{color:var(--text);}
+  .log-badge{font-family:var(--mono); font-size:10px; color:var(--muted); border:1px solid var(--border); padding:3px 8px; border-radius:100px; white-space:nowrap;}
+
+  /* ---------- CARDS: education / org ---------- */
+  .card-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:720px){.card-row{grid-template-columns:1fr;}}
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:22px;
+  }
+  .card h3{font-size:15px; color:var(--text); margin-bottom:4px;}
+  .card .sub{font-family:var(--mono); font-size:11.5px; color:var(--amber); margin-bottom:12px;}
+  .card ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .card li{font-size:13.5px; color:var(--muted); padding-left:16px; position:relative;}
+  .card li::before{content:"›"; position:absolute; left:0; color:var(--teal);}
+
+  /* ---------- LANGUAGES ---------- */
+  .lang{display:flex; flex-direction:column; gap:14px;}
+  .lang-row{display:flex; align-items:center; gap:14px;}
+  .lang-name{font-family:var(--mono); font-size:13px; width:130px; flex-shrink:0;}
+  .lang-track{flex:1; height:6px; background:var(--surface-2); border-radius:100px; overflow:hidden;}
+  .lang-fill{height:100%; background:linear-gradient(90deg,var(--teal),var(--amber)); border-radius:100px;}
+  .lang-pct{font-family:var(--mono); font-size:11px; color:var(--muted); width:70px; text-align:right;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{padding:70px 0 60px; border-top:1px solid var(--border); margin-top:20px;}
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:26px;}
+  .contact-item{
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:18px; text-decoration:none;
+  }
+  .contact-item .k{font-family:var(--mono); font-size:10.5px; color:var(--teal); letter-spacing:0.08em; text-transform:uppercase;}
+  .contact-item .v{font-size:14px; color:var(--text); margin-top:6px; word-break:break-word;}
+  .contact-item:hover{border-color:var(--teal);}
+  .fine{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:40px; text-align:center;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-id"><b>najwan</b>@cv:~$</div>
+    <div class="nav-links">
+      <a href="#skills">interfaces</a>
+      <a href="#log">log</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">session — najwan@cv</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> whoami</div>
+        <div id="term-out"></div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <span class="chip"><span class="k">loc</span> Bekasi, Indonesia</span>
+      <span class="chip"><span class="k">status</span> Pelajar SMK — 2024/Present</span>
+      <span class="chip"><span class="k">fokus</span> Computer Networking</span>
+    </div>
+  </div>
+</header>
+
+<section id="map">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">topology</div>
+      <h2>Peta jalur belajar</h2>
+      <p>Setiap node adalah bagian dari perjalanan — dari pendidikan formal sampai sertifikasi jaringan.</p>
+    </div>
+    <div class="topo">
+      <svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram alur: Pendidikan ke Pelatihan ke Skill ke Sertifikasi ke Kontak">
+        <path id="path0" class="topo-link" d="M 70 100 L 240 100"></path>
+        <path class="topo-link" d="M 240 100 L 410 100"></path>
+        <path class="topo-link" d="M 410 100 L 580 100"></path>
+        <path class="topo-link" d="M 580 100 L 750 100"></path>
+
+        <g>
+          <circle class="topo-node active" cx="70" cy="100" r="26"></circle>
+          <text x="70" y="105" text-anchor="middle" class="topo-label active" font-size="10">YOU</text>
+          <text x="70" y="150" text-anchor="middle" class="topo-label">Najwan</text>
+        </g>
+        <g>
+          <circle class="topo-node" cx="240" cy="100" r="22"></circle>
+          <text x="240" y="104" text-anchor="middle" class="topo-label" font-size="9">EDU</text>
+          <text x="240" y="145" text-anchor="middle" class="topo-label">SMK Madinatulquran</text>
+        </g>
+        <g>
+          <circle class="topo-node" cx="410" cy="100" r="22"></circle>
+          <text x="410" y="104" text-anchor="middle" class="topo-label" font-size="9">TRN</text>
+          <text x="410" y="145" text-anchor="middle" class="topo-label">Cisco · Dicoding</text>
+        </g>
+        <g>
+          <circle class="topo-node" cx="580" cy="100" r="22"></circle>
+          <text x="580" y="104" text-anchor="middle" class="topo-label" font-size="9">SKL</text>
+          <text x="580" y="145" text-anchor="middle" class="topo-label">MikroTik · TCP/IP</text>
+        </g>
+        <g>
+          <circle class="topo-node" cx="750" cy="100" r="22"></circle>
+          <text x="750" y="104" text-anchor="middle" class="topo-label" font-size="9">CRT</text>
+          <text x="750" y="145" text-anchor="middle" class="topo-label">MTCNA</text>
+        </g>
+
+        <circle class="packet" r="4">
+          <animateMotion dur="7s" repeatCount="indefinite"
+            path="M 70 100 L 240 100 L 410 100 L 580 100 L 750 100 L 70 100" />
+        </circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">interfaces</div>
+      <h2>Ringkasan skill</h2>
+      <p>Kompetensi inti di bidang jaringan komputer, ditampilkan seperti status interface router.</p>
+    </div>
+    <div class="iface-grid">
+      <div class="iface"><div><div class="iface-name">Computer Networking</div><div class="iface-sub">fondasi konsep jaringan</div></div><span class="status">up</span></div>
+      <div class="iface"><div><div class="iface-name">MikroTik RouterOS</div><div class="iface-sub">konfigurasi &amp; manajemen</div></div><span class="status">up</span></div>
+      <div class="iface"><div><div class="iface-name">Routing &amp; Switching</div><div class="iface-sub">forwarding &amp; topologi</div></div><span class="status">up</span></div>
+      <div class="iface"><div><div class="iface-name">IPv4 / IPv6</div><div class="iface-sub">pengalamatan jaringan</div></div><span class="status">up</span></div>
+      <div class="iface"><div><div class="iface-name">TCP/IP</div><div class="iface-sub">protokol inti komunikasi</div></div><span class="status">up</span></div>
+      <div class="iface"><div><div class="iface-name">Subnetting</div><div class="iface-sub">segmentasi jaringan</div></div><span class="status">up</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">system log</div>
+      <h2>Pelatihan &amp; Sertifikasi</h2>
+      <p>Catatan pelatihan yang diikuti dan sertifikat kompetensi yang telah diraih.</p>
+    </div>
+    <div class="log">
+      <div class="log-row"><span class="log-tag">TRAIN</span><span class="log-desc">Cisco Networking Academy — Introduction to Networks</span><span class="log-badge">training</span></div>
+      <div class="log-row"><span class="log-tag">TRAIN</span><span class="log-desc">Dicoding Indonesia — Belajar Dasar-Dasar DevOps</span><span class="log-badge">training</span></div>
+      <div class="log-row"><span class="log-tag">TRAIN</span><span class="log-desc">English Discoveries Basic 2 (CEFR A2)</span><span class="log-badge">training</span></div>
+      <div class="log-row"><span class="log-tag">TRAIN</span><span class="log-desc">Grand Launching KID 2025</span><span class="log-badge">training</span></div>
+      <div class="log-row"><span class="log-tag cert">CERT</span><span class="log-desc">MikroTik Certified Network Associate (MTCNA)</span><span class="log-badge">certificate</span></div>
+      <div class="log-row"><span class="log-tag cert">CERT</span><span class="log-desc">Cisco Networking Academy — Introduction to Networks</span><span class="log-badge">certificate</span></div>
+      <div class="log-row"><span class="log-tag cert">CERT</span><span class="log-desc">Belajar Dasar-Dasar DevOps — Dicoding Indonesia</span><span class="log-badge">certificate</span></div>
+      <div class="log-row"><span class="log-tag cert">CERT</span><span class="log-desc">English Discoveries Basic 2 (CEFR A2)</span><span class="log-badge">certificate</span></div>
+      <div class="log-row"><span class="log-tag cert">CERT</span><span class="log-desc">Certificate of Appreciation — Diplomacy Club</span><span class="log-badge">certificate</span></div>
+      <div class="log-row"><span class="log-tag cert">CERT</span><span class="log-desc">Certificate of Appreciation — UI MUN Club (Delegate of Germany, ECOFIN)</span><span class="log-badge">certificate</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">records</div>
+      <h2>Pendidikan &amp; Organisasi</h2>
+    </div>
+    <div class="card-row">
+      <div class="card">
+        <h3>SMK Madinatulquran</h3>
+        <div class="sub">2024 — Present</div>
+        <ul>
+          <li>Fokus pengembangan keterampilan teknis melalui pendidikan vokasi</li>
+          <li>Menekuni jalur jaringan komputer &amp; infrastruktur</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Organisasi</h3>
+        <div class="sub">Aktif berorganisasi &amp; berdiplomasi</div>
+        <ul>
+          <li>Anggota OSIS — SMK Madinatulquran</li>
+          <li>UI MUN Club — Delegate of Germany (ECOFIN Committee)</li>
+          <li>Diplomacy Club — Anggota Aktif</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">bahasa</div>
+      <h2>Kemampuan Bahasa</h2>
+    </div>
+    <div class="lang">
+      <div class="lang-row">
+        <span class="lang-name">Indonesia</span>
+        <div class="lang-track"><div class="lang-fill" style="width:100%"></div></div>
+        <span class="lang-pct">Native</span>
+      </div>
+      <div class="lang-row">
+        <span class="lang-name">English</span>
+        <div class="lang-track"><div class="lang-fill" style="width:45%"></div></div>
+        <span class="lang-pct">A2 · Intermediate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">connect</div>
+    <h2>Hubungi Saya</h2>
+    <p style="color:var(--muted); font-size:14px; margin-top:6px; max-width:52ch;">Terbuka untuk kesempatan magang, kolaborasi, atau sekadar diskusi seputar jaringan.</p>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:ghiffarionly@gmail.com">
+        <div class="k">Email</div>
+        <div class="v">ghiffarionly@gmail.com</div>
+      </a>
+      <a class="contact-item" href="tel:+6281280951915">
+        <div class="k">Phone</div>
+        <div class="v">+62 812-8095-1915</div>
+      </a>
+      <div class="contact-item">
+        <div class="k">Lokasi</div>
+        <div class="v">Jatiwaringin, Pondok Gede, Bekasi</div>
+      </div>
+    </div>
+    <div class="fine">// built with a networking mindset — routes, not just résumés</div>
+  </div>
+</footer>
+
+<script>
+  const out = document.getElementById('term-out');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeLine(text, className, cb, speed=28){
+    const el = document.createElement('div');
+    el.className = className;
+    out.appendChild(el);
+    if(reduceMotion){ el.textContent = text; if(cb) cb(); return; }
+    let i = 0;
+    const iv = setInterval(()=>{
+      el.textContent = text.slice(0, i+1);
+      i++;
+      if(i >= text.length){ clearInterval(iv); if(cb) cb(); }
+    }, speed);
+  }
+
+  function boot(){
+    typeLine('Najwan Noor Ghiffari', 'name-line', ()=>{
+      typeLine('aspiring network engineer — mikrotik · cisco · tcp/ip', 'role-line', ()=>{
+        const cur = document.createElement('span');
+        cur.className = 'cursor';
+        out.appendChild(cur);
+      });
+    });
+  }
+  boot();
+</script>
+
+</body>
+</html>
